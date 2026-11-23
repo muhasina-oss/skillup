@@ -1,3 +1,5 @@
+# =======TRAINER REGISTRAION========
+
 #api call for register a trainer
 ###
 POST http://127.0.0.1:8000/accounts/register/trainer/
@@ -9,6 +11,20 @@ Content-Type: application/json
   "password":"Password@123",
   "phone":"9539430788"
 }
+
+# ==============TOKEN AUTH====================
+
+#api call for token authentication for trainers
+###
+POST http://127.0.0.1:8000/accounts/token/
+Content-Type: application/json
+
+{
+  "username":"navami",
+  "password":"Password@123"
+}
+
+============STUDENT REGISTRATION==================
 
 #api call for register a student
 ###
@@ -22,15 +38,29 @@ Content-Type: application/json
   "phone":"9539430708"
 }
 
-#api call for token authentication for trainers
+#================JWT TOKEN AUTH =====================
+
+#api call for jwt token pair
 ###
-POST http://127.0.0.1:8000/accounts/token/
+POST http://127.0.0.1:8000/accounts/jwt/token/
 Content-Type: application/json
 
 {
-  "username":"navami",
+  "username":"ram",
   "password":"Password@123"
 }
+
+#api call for refresh token
+###
+POST http://127.0.0.1:8000/accounts/jwt/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTUyOTY5MiwiaWF0IjoxNzk1NDQzMjkyLCJqdGkiOiIzZDQ5OTlmMTE2YmU0ZWFmYTQ0ZGMwNzNmYzc4NDI4ZSIsInVzZXJfaWQiOiIyIn0.ww7RUJ89wDhz5eQTEQlNSIUpqu_dDKkOJ8rBwJ6gE90"
+}
+
+
+#============= TRAINER PROFILE =================
 
 #api call for take detail of trainer profile
 ###
@@ -55,3 +85,58 @@ Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
   "updated_at": "2026-11-18T13:31:32.522691Z",
   "trainer": 3
 }
+
+# ============ COURSE CRUD ================
+
+#api call for list all courses of a trainer
+###
+GET http://127.0.0.1:8000/course_app/courses/get/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQzNjc3LCJpYXQiOjE3OTU0NDMzNzcsImp0aSI6ImZlODA4ZjhlY2JkMzQ1MWRhMjY5NzRjOTAxMjQ2NzAxIiwidXNlcl9pZCI6IjIifQ.MLhx6OIoQI3J_lMHICR61_O7sRCHzARVLOddFbQAkZ8
+
+#api call for create a new course
+###
+POST http://127.0.0.1:8000/course_app/courses/add/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ0MzcxLCJpYXQiOjE3OTU0NDQwNzEsImp0aSI6ImU5MmE3MmUzMGFkNTQ4ZTRiYTRjZjk2MzNmODViMGY1IiwidXNlcl9pZCI6IjIifQ.rsagK3_beej6xyDpC_5x6wrbXsSskIH-YKjkSlRF0Ec
+
+{
+
+  "title": "Python Full Stack Development",
+  "description": "Learn Python programming, Django, Django REST Framework, HTML, CSS, JavaScript and MySQL to build full-stack web applications.",
+  "language": "python",
+  "duration": "6 Months",
+  "fee": "25000"
+
+}
+
+#api call for retrieve a course data
+###
+GET http://127.0.0.1:8000/course_app/courses/edit/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ1NDAzLCJpYXQiOjE3OTU0NDUxMDMsImp0aSI6IjVmNDQyZmYzZDAyODRhMzhhMjI1MTk0ZmI2N2YyMjFiIiwidXNlcl9pZCI6IjIifQ.EBi8SL1ClKJIa3-LGicwqViWxXbfME3duGc8D9Mh7OE
+
+#api call for update a course data
+###
+PUT http://127.0.0.1:8000/course_app/courses/edit/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ1NzExLCJpYXQiOjE3OTU0NDU0MTEsImp0aSI6IjhkZGYxZTg3OGFmZTQwNThhZGMwZWY4ZjBjNzAxNjVkIiwidXNlcl9pZCI6IjIifQ.TyvMhHAmBSESrAx3Mzfwa1DyI8UZW56nUvrZhbiiN2o
+
+{
+   "id": 1,
+  "title": "Python Full Stack Development",
+  "description": "Learn Python programming,Django, Django REST Framework, HTML, CSS, JavaScript and MySQL to build full-stack web applications.",
+  "language": "python",
+  "duration": "6 Months",
+  "fee": 25000,
+  "cover_picture": null,
+  "created_at": "2026-11-23T14:28:31.294428Z",
+  "updated_at": "2026-11-23T14:28:31.294497Z",
+  "trainer": 2 
+}
+
+#api call for delete a course data
+###
+DELETE http://127.0.0.1:8000/course_app/courses/edit/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ1NzExLCJpYXQiOjE3OTU0NDU0MTEsImp0aSI6IjhkZGYxZTg3OGFmZTQwNThhZGMwZWY4ZjBjNzAxNjVkIiwidXNlcl9pZCI6IjIifQ.TyvMhHAmBSESrAx3Mzfwa1DyI8UZW56nUvrZhbiiN2o

@@ -22,4 +22,7 @@ urlpatterns = [
     
     path('accounts/',include("accounts.urls")),
     
+    path('course_app/',include("course_app.urls")),
+    
+    
 ]

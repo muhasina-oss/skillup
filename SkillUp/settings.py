@@ -47,8 +47,9 @@ INSTALLED_APPS = [
     "rest_framework",
     "accounts",
     "rest_framework.authtoken",
-    
-    
+    "course_app",
+    "rest_framework_simplejwt"
+
 ]
 
 MIDDLEWARE = [
