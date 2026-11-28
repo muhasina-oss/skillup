@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 from rest_framework import authentication,permissions
 from rest_framework.generics import ListAPIView,CreateAPIView,RetrieveAPIView,DestroyAPIView,UpdateAPIView
 
-from rest_framework_simplejwt.authentication import JWTAuthentication
+# from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from accounts.permissions import IsTrainer
 
@@ -15,7 +15,7 @@ from course_app.models import Courses
 
 class CourseListView(ListAPIView):
   
-  authentication_classes = [JWTAuthentication]
+  authentication_classes = [authentication.TokenAuthentication]
   
   permission_classes = [IsTrainer]
   
@@ -25,7 +25,7 @@ class CourseListView(ListAPIView):
   
 class CourseCreateView(CreateAPIView):
   
-  authentication_classes = [JWTAuthentication]
+  authentication_classes = [authentication.TokenAuthentication]
   
   permission_classes = [IsTrainer]
   
@@ -33,13 +33,13 @@ class CourseCreateView(CreateAPIView):
   
   queryset = Courses.objects.all()
   
-  def perform_create(self, serializer):
+  def perform_create(self,serializer):
     
     serializer.save(trainer=self.request.user)
     
 class CourseUpdateRetrieveDeleteView(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
   
-  authentication_classes = [JWTAuthentication]
+  authentication_classes = [authentication.TokenAuthentication]
   
   permission_classes = [IsTrainer]
   

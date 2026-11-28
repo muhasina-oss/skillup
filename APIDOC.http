@@ -6,10 +6,10 @@ POST http://127.0.0.1:8000/accounts/register/trainer/
 Content-Type: application/json
 
 {
-  "username":"thameem",
-  "email":"thameem@gmail.com",
+  "username":"sajna",
+  "email":"sajna@gmail.com",
   "password":"Password@123",
-  "phone":"9539430788"
+  "phone":"9539430754"
 }
 
 # ==============TOKEN AUTH====================
@@ -20,11 +20,11 @@ POST http://127.0.0.1:8000/accounts/token/
 Content-Type: application/json
 
 {
-  "username":"navami",
+  "username":"sajna",
   "password":"Password@123"
 }
 
-============STUDENT REGISTRATION==================
+# ============STUDENT REGISTRATION==================
 
 #api call for register a student
 ###
@@ -92,21 +92,21 @@ Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
 ###
 GET http://127.0.0.1:8000/course_app/courses/get/
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQzNjc3LCJpYXQiOjE3OTU0NDMzNzcsImp0aSI6ImZlODA4ZjhlY2JkMzQ1MWRhMjY5NzRjOTAxMjQ2NzAxIiwidXNlcl9pZCI6IjIifQ.MLhx6OIoQI3J_lMHICR61_O7sRCHzARVLOddFbQAkZ8
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
 
 #api call for create a new course
 ###
 POST http://127.0.0.1:8000/course_app/courses/add/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ0MzcxLCJpYXQiOjE3OTU0NDQwNzEsImp0aSI6ImU5MmE3MmUzMGFkNTQ4ZTRiYTRjZjk2MzNmODViMGY1IiwidXNlcl9pZCI6IjIifQ.rsagK3_beej6xyDpC_5x6wrbXsSskIH-YKjkSlRF0Ec
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
 
 {
 
-  "title": "Python Full Stack Development",
-  "description": "Learn Python programming, Django, Django REST Framework, HTML, CSS, JavaScript and MySQL to build full-stack web applications.",
-  "language": "python",
+  "title": "Sofware Testing",
+  "description": "manual and automated tesing",
+  "language": "javascript",
   "duration": "6 Months",
-  "fee": "25000"
+  "fee": "35000"
 
 }
 
@@ -114,13 +114,13 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ###
 GET http://127.0.0.1:8000/course_app/courses/edit/1/
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ1NDAzLCJpYXQiOjE3OTU0NDUxMDMsImp0aSI6IjVmNDQyZmYzZDAyODRhMzhhMjI1MTk0ZmI2N2YyMjFiIiwidXNlcl9pZCI6IjIifQ.EBi8SL1ClKJIa3-LGicwqViWxXbfME3duGc8D9Mh7OE
+Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
 
 #api call for update a course data
 ###
 PUT http://127.0.0.1:8000/course_app/courses/edit/1/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ1NzExLCJpYXQiOjE3OTU0NDU0MTEsImp0aSI6IjhkZGYxZTg3OGFmZTQwNThhZGMwZWY4ZjBjNzAxNjVkIiwidXNlcl9pZCI6IjIifQ.TyvMhHAmBSESrAx3Mzfwa1DyI8UZW56nUvrZhbiiN2o
+Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
 
 {
    "id": 1,
@@ -139,4 +139,50 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ###
 DELETE http://127.0.0.1:8000/course_app/courses/edit/1/
 Accept: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NDQ1NzExLCJpYXQiOjE3OTU0NDU0MTEsImp0aSI6IjhkZGYxZTg3OGFmZTQwNThhZGMwZWY4ZjBjNzAxNjVkIiwidXNlcl9pZCI6IjIifQ.TyvMhHAmBSESrAx3Mzfwa1DyI8UZW56nUvrZhbiiN2o
+Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
+
+# ============ MODULES ==================
+
+#api call for create a module
+###
+POST http://127.0.0.1:8000/modules_app/modules/add/2/
+Content-Type: application/json
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
+
+{
+  "title":"test concepts",
+  "description":"introduce ai tools",
+  "duration":"3 sessions",
+  "exam_date":"2026-12-13"
+}
+
+#api call for retrieve a module
+###
+GET http://127.0.0.1:8000/modules_app/modules/edit/1/
+Accept: application/json
+Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
+
+#api call for update a module
+###
+PUT http://127.0.0.1:8000/modules_app/modules/edit/1/
+Content-Type: application/json
+Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
+
+{
+  "id": 1,
+  "title": "python",
+  "description": "start with oop concept and later build strong foundation in python",
+  "duration": "30 sessions",
+  "exam_date": "2026-12-10",
+  "module_number": 1,
+  "created_at": "2026-11-25T01:57:19.787564Z",
+  "updated_at": "2026-11-25T01:57:19.787580Z",
+  "course": 1,
+  "trainer": 3
+}
+
+#api call for delete a module
+###
+DELETE http://127.0.0.1:8000/modules_app/modules/edit/4/
+Accept: application/json
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0

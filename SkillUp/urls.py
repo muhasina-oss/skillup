@@ -24,5 +24,7 @@ urlpatterns = [
     
     path('course_app/',include("course_app.urls")),
     
+    path('modules_app/',include("modules_app.urls")),
+    
     
 ]
