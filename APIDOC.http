@@ -150,10 +150,10 @@ Content-Type: application/json
 Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
 
 {
-  "title":"test concepts",
-  "description":"introduce ai tools",
+  "title":"ai concepts",
+  "description":"integration of ai tools",
   "duration":"3 sessions",
-  "exam_date":"2026-12-13"
+  "exam_date":"2026-12-16"
 }
 
 #api call for retrieve a module
@@ -164,25 +164,70 @@ Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
 
 #api call for update a module
 ###
-PUT http://127.0.0.1:8000/modules_app/modules/edit/1/
+PUT http://127.0.0.1:8000/modules_app/modules/edit/6/
 Content-Type: application/json
-Authorization: Token 359debe4e39dc529b1557d952c615e8c985979ec
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
 
 {
-  "id": 1,
-  "title": "python",
-  "description": "start with oop concept and later build strong foundation in python",
-  "duration": "30 sessions",
-  "exam_date": "2026-12-10",
-  "module_number": 1,
-  "created_at": "2026-11-25T01:57:19.787564Z",
-  "updated_at": "2026-11-25T01:57:19.787580Z",
-  "course": 1,
-  "trainer": 3
-}
+    "id": 6,
+    "title": "manual concepts",
+    "description": "introduce manual testing",
+    "duration": "3 sessions",
+    "exam_date": "2026-12-13",
+    "module_number": 3,
+    "created_at": "2026-11-25T14:44:09.138080Z",
+    "updated_at": "2026-11-25T14:44:09.138097Z",
+    "course": 2,
+    "trainer": 9
+  }
 
 #api call for delete a module
 ###
-DELETE http://127.0.0.1:8000/modules_app/modules/edit/4/
+DELETE http://127.0.0.1:8000/modules_app/modules/edit/1/
 Accept: application/json
 Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
+
+#==============LESSONS================
+#api call for create new lessons
+###
+POST  http://127.0.0.1:8000/lessons_app/lessons/add/6/
+Content-Type: application/json
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
+
+{
+  "title":"conceptual session",
+  "description":"deep knowledge of manual and automated testing",
+  "video_url":"https://youtu.be/NcbJ3djeJNg",
+  "duration":"5:45"
+}
+
+#api call for take detail of a lesson
+###
+GET http://127.0.0.1:8000/lessons_app/lessons/edit/1/
+Accept: application/json
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
+
+#api call for update a lesson
+###
+PUT http://127.0.0.1:8000/lessons_app/lessons/edit/1/
+Content-Type: application/json
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
+
+{
+  "id": 1,
+  "title": "Welcome to testing",
+  "description": "fundamentals of manual and automated testing",
+  "video_url": "https://youtu.be/NcbJ3djeJNg",
+  "duration": "5:45",
+  "created_at": "2026-11-29T14:39:15.758474Z",
+  "updated_at": "2026-11-29T14:39:15.758496Z",
+  "lesson_number": 1,
+  "module": 6,
+  "trainer": 9
+}
+#api call for delete a lesson
+###
+DELETE http://127.0.0.1:8000/lessons_app/lessons/edit/
+Accept: application/json
+Authorization: Token 4599e3839d530cf0fb7e1df0d710a207e5f59ac0
+

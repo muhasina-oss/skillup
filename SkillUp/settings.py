@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "course_app",
     "rest_framework_simplejwt",
     "modules_app",
+    "lessons_app"
     
 
 ]
